@@ -1,0 +1,783 @@
+@import url('font-inter.css');
+:root {
+  --primarycolor: #0A76D8;
+  --primarycolorhover: #006dd3;
+  --btnice:#D8EBFA;
+  --btnnicetext:#1b62b3;
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body{
+    margin: 0;
+    padding: 0;
+    border-spacing: 0;
+    font-family: 'Inter', sans-serif;
+    
+}
+
+*, ::after, ::before{
+    box-sizing: border-box;
+}
+
+
+/*------custom-scroll-bar - from w3schools.com------------------*/
+/* width */
+::-webkit-scrollbar {
+    width: 5px;
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1; 
+  }
+   
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #888; 
+    border-radius: 12px;
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555; 
+  }
+
+
+
+
+
+.input-text{
+    border-radius: 4px;
+    border: 0.5px solid rgb(226, 226, 226);
+    padding: 10px;
+    width: 92%;
+    transition: 0.2s;
+    outline: none;
+}
+
+.input-text{
+    border: 1px solid #e9ecef;
+    font-size: 14px;
+    line-height: 26px;
+    background-color: #fff;
+    display: block;
+    width: 100%;
+    padding: .375rem .75rem;
+    font-weight: 300;
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+    background-clip: padding-box;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border-radius: .25rem;
+    transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+
+.input-text:hover{
+    background-color: rgb(250, 250, 250);
+    transition: 0.2s;
+    outline: none;
+}
+
+.input-text:focus{
+    border: 1px solid rgb(10,118,216);
+    box-shadow: 0 0 0 4px rgba(10,118,216,0.15);
+    transition: 0.2s;
+}
+
+.input-text::placeholder{
+    font-family: 'Inter', sans-serif;
+}
+
+
+
+/* -----------Buttons---------------*/
+.btn{
+    cursor: pointer;
+    padding: 8px 20px;
+    outline: none;
+    text-decoration: none;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth), background-color 0.35s var(--ease-smooth);
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+}
+
+
+.btn:hover{
+    background-color: var(--primarycolorhover);
+    transform: translateY(-2px);
+    font-family: 'Inter', sans-serif;
+
+}
+
+.btn:active{
+    transform: translateY(0);
+}
+
+
+/* Moving Border (ui.aceternity.com/components/moving-border), ported to plain
+   CSS: a conic-gradient painted into the border-box layer, spun by animating
+   a custom angle property, with the fill painted into the padding-box layer
+   on top of it. No JS, no extra elements. */
+@property --border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes spin-border-angle {
+  to { --border-angle: 360deg; }
+}
+
+.btn-primary{
+    position: relative;
+    overflow: hidden;
+    color: #fff ;
+    box-shadow: 0 3px 10px 0 rgba(10,118,216,0.35);
+    border: 2px solid transparent;
+    background:
+        linear-gradient(135deg, var(--primarycolor), #3f9bff) padding-box,
+        conic-gradient(from var(--border-angle), #0A76D8, #8fcbff, #0A76D8) border-box;
+    animation: spin-border-angle 2.5s linear infinite;
+}
+
+.btn-primary:hover{
+    box-shadow: 0 8px 20px 0 rgba(10,118,216,0.45);
+}
+
+.btn-primary::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s var(--ease-smooth);
+}
+
+.btn-primary:hover::before{
+    left: 125%;
+}
+
+.btn-primary-soft{
+    background-color: #D8EBFA ;
+    /*border: 1px solid rgba(57,108,240,0.1) ;*/    color: #1969AA;
+    font-weight: 500;
+    font-size: 16px;
+    border: none;
+    /*box-shadow: 0 3px 5px 0 rgba(57,108,240,0.3)*/
+}
+
+
+.btn-primary-soft:hover{
+    background-color: var(--primarycolor) ;
+    /*border: 1px solid rgba(57,108,240,0.1) ;*/
+    color: #fff ;
+    box-shadow: 0 6px 16px 0 rgba(10,118,216,0.35);
+    transform: translateY(-2px);
+}
+
+
+.btn-in-text{
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+.non-style-link:link, .non-style-link:visited, .non-style-link:hover, .non-style-link:active{
+    text-decoration: none;
+    color: rgb(43, 43, 43);
+}
+
+
+
+
+.btn-label{
+    margin-left: 10px;
+    padding: 12px 12px;
+    outline: none;
+    text-decoration: none;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+    border-radius: 5px;
+    background-color: #f0f0f073;
+    border: 1px solid rgba(57,108,240,0.1) ;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Card Spotlight (ui.aceternity.com/components/card-spotlight): a radial
+   glow that follows the cursor. js/ui-effects.js writes --spot-x/--spot-y
+   as the pointer moves; this stays visually inert without that script. */
+.dashboard-items,
+.sub-table,
+.spotlight-card{
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-items::before,
+.sub-table::before,
+.spotlight-card::before{
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: radial-gradient(
+        320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgba(10, 118, 216, 0.12),
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-smooth);
+    pointer-events: none;
+}
+
+.dashboard-items.is-spotlit::before,
+.sub-table.is-spotlit::before,
+.spotlight-card.is-spotlit::before{
+    opacity: 1;
+}
+
+
+.sub-table{
+    border: 1px solid #ebebeb;
+    border-radius: 8px;
+    
+}
+
+.filter-container{
+  width: 92.5%;
+  border: 1px solid #ebebeb;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-spacing: 0;
+  padding: 0;
+}
+
+.filter-container-items{
+  margin-top: 7.5px;
+  margin-left: 20px;
+
+
+}
+.table-headin{
+    font-size: 16px;
+    font-weight: 500;
+    padding: 10px;
+    border-bottom: 3px solid var(--primarycolor);
+}
+
+.abc{
+  width: 100%;
+  height: 550px;
+  overflow: auto;
+}
+
+
+
+
+
+        
+.overlay {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    transition: opacity 500ms;
+    opacity: 1;
+  }
+  .overlay:target {
+    visibility: visible;
+    opacity: 1;
+    
+  }
+  
+  .popup {
+    margin: 70px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 5px;
+    width: 50%;
+    position: relative;
+    transition: all 5s ease-in-out;
+  }
+  
+  .popup h2 {
+    margin-top: 0;
+    color: #333;
+  }
+  .popup .close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    transition: all 200ms;
+    font-size: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #333;
+  }
+  .popup .close:hover {
+    color: var(--primarycolorhover);
+  }
+  .popup .content {
+    max-height: 30%;
+    overflow: auto;
+  }
+  
+  @media screen and (max-width: 700px){
+    .box{
+      width: 70%;
+    }
+    .popup{
+      width: 70%;
+    }
+  }
+
+
+input[type=search] {
+    background-image: url('../img/search.svg');
+    background-position: 10px 50%;
+    background-repeat: no-repeat;
+    transition: 0.5s;
+    padding: 8px 20px 8px 40px;
+}
+
+input[type=search]:focus {
+    transition: 0.5s;
+}
+
+.box {
+  width: 120px;
+  height: 30px;
+  border: 1px solid #e9ecef;
+  font-size: 14px;
+  color: #212529;
+  background-color: #fff;
+  line-height: 26px;
+  font-weight: 300;
+  border-radius: .25rem;
+  padding: .375rem .75rem;
+  line-height: 1.5;
+  width: 100%;
+  background-clip: padding-box;
+  transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+
+
+
+.btn-primary-gray{
+  background-color: #fff;
+  border: 2px solid #c9cbce9f;
+  color: #212529d0;
+  box-shadow: 0 3px 5px 0 rgba(95, 95, 97, 0.3);
+}
+
+
+
+.btn-primary-gray:hover{
+  background-color: #5185ffa9;
+  box-shadow: 0 3px 5px 0 rgba(95, 95, 97, 0.3);
+}
+
+
+
+.button-icon{
+  
+  background-position: 10px 50%;
+  background-repeat: no-repeat;
+  transition: 0.5s;
+  padding: 8px 20px 8px 40px;
+}
+
+
+
+.menu-btn{
+  padding:6px;
+  color: #3b3b3b;
+  background-position: 30% 50%;
+  background-repeat: no-repeat;
+  transition: 0.5s;
+  
+}
+
+.menu-text{
+  padding-left: 40%;
+  font-weight: 500;
+  font-size: 16px;
+  
+}
+
+
+.menu-active{
+  color: var(--primarycolor);
+  border-right: 7px solid var(--primarycolor);
+  background-color: var();
+}
+
+.menu-btn:hover{
+  background-color: var(--btnice);
+  color: var(--primarycolor);
+}
+
+.non-style-link-menu:link, .non-style-link-menu:visited,  .non-style-link-menu:active{
+  text-decoration: none;
+  color: #3b3b3b;
+}
+.non-style-link-menu:hover{
+  text-decoration: none;
+  color: var(--primarycolor);
+}
+
+.non-style-link-menu-active:link, .non-style-link-menu-active:visited,  .non-style-link-menu-active:active{
+  text-decoration: none;
+  color: var(--primarycolor);
+}
+
+
+
+.menu-icon-dashbord{
+  background-image: url('../img/icons/dashboard.svg');
+}
+
+
+.menu-icon-doctor{
+  background-image: url('../img/icons/doctors.svg');
+}
+.menu-icon-schedule{
+  background-image: url('../img/icons/schedule.svg');
+}
+.menu-icon-appoinment{
+  background-image: url('../img/icons/book.svg');
+}
+.menu-icon-patient{
+  background-image: url('../img/icons/patients.svg');
+}
+.menu-icon-settings{
+  background-image: url('../img/icons/settings.svg');
+}
+
+.menu-icon-session{
+  background-image: url('../img/icons/session.svg');
+}
+.menu-icon-home{
+  background-image: url('../img/icons/home.svg');
+}
+
+
+
+.menu-icon-dashbord:hover,.menu-icon-dashbord-active{
+  color: var(--primarycolor);
+
+  background-image: url('../img/icons/dashboard-hover.svg');
+}
+
+
+.menu-icon-doctor:hover,.menu-icon-doctor-active{
+  color: var(--primarycolor);
+  background-image: url('../img/icons/doctors-hover.svg');
+}
+.menu-icon-schedule:hover,.menu-icon-schedule-active{
+  color: var(--primarycolor);
+  
+  background-image: url('../img/icons/schedule-hover.svg');
+}
+.menu-icon-appoinment:hover,.menu-icon-appoinment-active{
+  color: var(--primarycolor);
+  
+  background-image: url('../img/icons/book-hover.svg');
+}
+.menu-icon-patient:hover,.menu-icon-patient-active{
+  color: var(--primarycolor);
+  
+  background-image: url('../img/icons/patients-hover.svg');
+}
+
+.menu-icon-settings:hover,.menu-icon-settings-active{
+  color: var(--primarycolor);
+  
+  background-image: url('../img/icons/settings-iceblue.svg');
+}
+
+.menu-icon-session:hover,.menu-icon-session-active{
+  color: var(--primarycolor);
+  
+  background-image: url('../img/icons/session-iceblue.svg');
+}
+.menu-icon-home:hover,.menu-icon-home-active{
+  color: var(--primarycolor);
+  
+  background-image: url('../img/icons/home-iceblue.svg');
+}
+
+
+
+
+
+.btn-icon-back{
+  background-image: url('../img/icons/back-iceblue.svg');
+  background-position: 18px 50%;
+  background-repeat: no-repeat;
+  transition: transform 0.3s var(--ease-smooth), background-color 0.3s var(--ease-smooth);
+  padding: 8px 20px 8px 40px;
+}
+
+.btn-edit, .btn-view, .btn-delete, .btn-filter{
+  transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), background-color 0.3s var(--ease-smooth);
+}
+
+.btn-edit:hover, .btn-view:hover, .btn-delete:hover, .btn-filter:hover{
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 14px 0 rgba(10,118,216,0.25);
+}
+
+.btn-icon-back:hover{
+  background-image: url('../img/icons/back-white.svg');
+}
+
+
+.btn-edit{
+  background-image: url('../img/icons/edit-iceblue.svg');
+}
+.btn-edit:hover{
+  background-image: url('../img/icons/edit-white.svg');
+}
+
+.btn-view{
+  background-image: url('../img/icons/view-iceblue.svg');
+}
+.btn-view:hover{
+  background-image: url('../img/icons/view-white.svg');
+}
+
+.btn-delete{
+  background-image: url('../img/icons/delete-iceblue.svg');
+}
+.btn-delete:hover{
+  background-image: url('../img/icons/delete-white.svg');
+}
+
+.btn-filter{
+  background-image: url('../img/icons/filter-iceblue.svg');
+  background-position: 15px 50%;
+}
+.btn-filter:hover{
+  background-image: url('../img/icons/filter-white.svg');
+}
+
+
+
+
+.dashboard-items{
+  
+  border: 2px solid #c9cbce9f;
+  border-radius: 7px;
+  color: var(--primarycolor);
+  /*background-color: #d8ebfa25 ;*/
+  /*box-shadow: 0 3px 5px 0 rgba(95, 95, 97, 0.3);*/
+}
+
+
+.h1-dashboard{
+  margin: 0;
+  padding: 0;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 0;
+  padding-top: 20px;
+}
+
+.h3-dashboard{
+  margin: 0;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 500;
+  color: #212529e3;
+}
+
+.dashboard-icons{
+  background-color: rgba(184, 184, 184, 0.247);
+  padding-top: 30px;
+  padding-bottom: 30px;
+  border-radius: 7px;
+  margin-left: 40px;
+  margin-right: 0px;
+  
+}
+.dashboard-icons-setting{
+  background-color: rgba(184, 184, 184, 0.247);
+  padding-top: 30px;
+  padding-bottom: 30px;
+  border-radius: 7px;
+  margin-left: 5px;
+  margin-right: 20px;
+  
+}
+
+.setting-tabs:hover{
+  background-color: #d6d6d657;
+}
+
+
+.doctor-header{
+  background-image: url(../img/b8.jpg);
+  color: rgba(0, 0, 0, 0.87);
+  background-size: 100%;
+  background-repeat: no-repeat;
+  padding: 20px;
+  padding-left: 35px;
+}
+
+.patient-header{
+  background-image: url(../img/b3.jpg);
+}
+
+.search-items{
+  padding:20px;
+  margin:10px;
+  width:95%;
+  display: flex;
+  padding-left:0;
+  padding-left: 30px;
+  box-sizing: border-box;
+  line-height: 1.5;
+  box-shadow: 0 3px 5px 0 rgba(95, 95, 97, 0.068);
+}
+
+
+.h1-search{
+  margin: 0;
+  padding: 0;
+  font-size: 23px;
+  font-weight: 600;
+  padding-top: 20px;
+  padding-bottom: 10px;
+}
+
+.h3-search{
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #212529e3;
+  
+}
+
+.h4-search{
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: #212529e3;
+}
+
+.btn-book{
+  background-image: url('../img/icons/book-balck.svg');
+  background-position: 68% 50%;
+  background-repeat: no-repeat;
+  transition: 0.5s;
+}
+
+.lang-switcher{
+  display: inline-flex;
+  align-items: center;
+  background-color: #eef1f5;
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+  vertical-align: middle;
+}
+
+.lang-switcher .lang-pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  color: #8a94a6;
+  transition: background-color 0.3s var(--ease-smooth), color 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+}
+
+.lang-switcher .lang-pill .flag{
+  font-size: 14px;
+  line-height: 1;
+}
+
+.lang-switcher .lang-pill.active{
+  background-image: linear-gradient(135deg, var(--primarycolor), #3f9bff);
+  color: #fff;
+  box-shadow: 0 3px 8px 0 rgba(10,118,216,0.35);
+}
+
+.lang-switcher .lang-pill:not(.active):hover{
+  color: var(--primarycolor);
+}
+
+/* Stateful Button (ui.aceternity.com/components/stateful-button): visible
+   feedback while a form round-trips, instead of a click that appears to do
+   nothing. js/ui-effects.js toggles this class on submit. Fixes the "no
+   loading state" gap from the site audit (risk: double-submitted bookings). */
+.btn-primary.is-loading{
+    pointer-events: none;
+    opacity: 0.85;
+    background-size: 200% 100%;
+    animation: spin-border-angle 2.5s linear infinite, btn-loading-sweep 1s linear infinite;
+}
+
+@keyframes btn-loading-sweep{
+    0%   { background-position: 0% 0, 0 0; }
+    100% { background-position: -200% 0, 0 0; }
+}
+
+/* Sidebar (ui.aceternity.com/components/sidebar): a translucent material
+   instead of a flat white panel, in line with apple-design's guidance to
+   build chrome as a floating layer rather than an opaque strip. */
+.menu{
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* Spotlight (ui.aceternity.com/components/spotlight): one soft light source
+   behind the hero, not a field of floating orbs. */
+.spotlight-hero{
+    position: relative;
+    overflow: hidden;
+}
+
+.spotlight-hero::before{
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -20%;
+    left: 50%;
+    width: 900px;
+    height: 900px;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(10, 118, 216, 0.14), transparent 60%);
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .btn-primary{
+        animation: none;
+        background: linear-gradient(135deg, var(--primarycolor), #3f9bff);
+    }
+    .btn-primary.is-loading{
+        animation: none;
+    }
+    .btn-primary::before{
+        display: none;
+    }
+}

@@ -1,0 +1,60 @@
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.bottom-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  max-width: 480px;
+  margin: 0 auto;
+  max-height: 80vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 -12px 40px rgba(15, 23, 42, 0.18);
+  border-radius: 20px 20px 0 0;
+
+  transform: translateY(100%);
+  touch-action: none;
+}
+
+.bottom-sheet__handle {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 6px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.bottom-sheet.is-dragging .bottom-sheet__handle {
+  cursor: grabbing;
+}
+
+.bottom-sheet__grip {
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(60, 60, 67, 0.3);
+}
+
+.bottom-sheet__body {
+  padding: 4px 24px 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-sheet {
+    transition: transform 200ms ease, opacity 200ms ease;
+  }
+}
